@@ -3,8 +3,8 @@
     "version": "1.0.0",
     "main": "server.js",
     "scripts": {
-        "start": "node server.js",
-        "dev": "nodemon server.js"
+        "start": "node setup-yt-dlp.js && node server.js",
+        "dev": "node setup-yt-dlp.js && nodemon server.js"
     },
     "dependencies": {
         "dotenv": "^16.3.1",

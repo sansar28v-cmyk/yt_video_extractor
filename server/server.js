@@ -1,3 +1,4 @@
+require('./setup-yt-dlp');
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
