@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const ytDlp = require('yt-dlp-exec');
+const ytDlp = require('../utils/yt-dlp');
 
 function isValidYouTubeUrl(url) {
     const regex = /^(https?:\/\/)?(www\.)?(youtube\.com\/(watch\?v=|embed\/|v\/|shorts\/)|youtu\.be\/)[\w-]{11}/;
@@ -36,11 +36,20 @@ router.get('/video-info', async (req, res) => {
             uploadDate: info.upload_date,
         });
     } catch (error) {
-        console.error('Error fetching video info:', error.message);
-        if (error.message.includes('yt-dlp')) {
-            return res.status(500).json({ error: 'yt-dlp not found. Please ensure it is installed.' });
+        console.error('Error fetching video info:', error.message || error);
+        
+        let msg = error.message || String(error);
+        if (msg.includes('ENOENT')) {
+             return res.status(500).json({ error: 'yt-dlp executable not found. Please ensure it is installed correctly.' });
         }
-        res.status(500).json({ error: 'Failed to fetch video info: ' + error.message });
+        
+        // Strip out the exact command line so we don't return sensitive stuff
+        if (msg.includes('Command failed with exit code')) {
+             const lines = msg.split('\n');
+             msg = lines.find(l => l.includes('ERROR:')) || lines[0] || msg;
+        }
+
+        res.status(500).json({ error: 'Failed to fetch video info: ' + msg });
     }
 });
 

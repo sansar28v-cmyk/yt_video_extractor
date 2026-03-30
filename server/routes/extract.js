@@ -5,7 +5,7 @@ const fs = require('fs');
 const { v4: uuidv4 } = require('uuid');
 const ffmpeg = require('fluent-ffmpeg');
 const ffmpegStatic = require('ffmpeg-static');
-const ytDlp = require('yt-dlp-exec');
+const ytDlp = require('../utils/yt-dlp');
 const { compareFrames } = require('../utils/frameComparison');
 
 ffmpeg.setFfmpegPath(ffmpegStatic);

@@ -1,4 +1,5 @@
-const ytDlp = require('yt-dlp-exec');
+const { compareFrames } = require('./utils/frameComparison');
+const ytDlp = require('./utils/yt-dlp');
 const ffmpeg = require('fluent-ffmpeg');
 const ffmpegStatic = require('ffmpeg-static');
 ffmpeg.setFfmpegPath(ffmpegStatic);
