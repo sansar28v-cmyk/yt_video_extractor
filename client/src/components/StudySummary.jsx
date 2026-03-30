@@ -25,10 +25,6 @@ export default function StudySummary({ sessionId, title, screenshots }) {
             setLoading(false);
         }
     };
-        } finally {
-            setLoading(false);
-        }
-    };
 
     return (
         <div className="glass-card p-6 shadow-2xl shadow-black/20">

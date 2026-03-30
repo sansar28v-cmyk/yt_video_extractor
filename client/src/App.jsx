@@ -49,10 +49,6 @@ export default function App() {
             });
         return () => { cancelled = true; };
     }, []);
-            })
-            .catch(() => { if (!cancelled) setBackendOk(false); });
-        return () => { cancelled = true; };
-    }, []);
 
     const extractVideoId = (ytUrl) => {
         const m = ytUrl.match(/[?&]v=([\w-]{11})/) || ytUrl.match(/youtu\.be\/([\w-]{11})/);
